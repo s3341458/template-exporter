@@ -19,21 +19,23 @@ export default function TemplateExporter() {
       setVariables(uniqueVariables);
 
       // Initialize variable values for new variables
-      const newVariableValues = { ...variableValues };
-      uniqueVariables.forEach(variable => {
-        if (!(variable in newVariableValues)) {
-          newVariableValues[variable] = '';
-        }
-      });
+      setVariableValues(prev => {
+        const newVariableValues = { ...prev };
+        uniqueVariables.forEach(variable => {
+          if (!(variable in newVariableValues)) {
+            newVariableValues[variable] = '';
+          }
+        });
 
-      // Remove values for variables that no longer exist
-      Object.keys(newVariableValues).forEach(key => {
-        if (!uniqueVariables.includes(key)) {
-          delete newVariableValues[key];
-        }
-      });
+        // Remove values for variables that no longer exist
+        Object.keys(newVariableValues).forEach(key => {
+          if (!uniqueVariables.includes(key)) {
+            delete newVariableValues[key];
+          }
+        });
 
-      setVariableValues(newVariableValues);
+        return newVariableValues;
+      });
     } else {
       setVariables([]);
       setVariableValues({});
@@ -81,7 +83,7 @@ export default function TemplateExporter() {
             Template Exporter
           </h1>
           <p className="text-gray-600 dark:text-gray-400 mb-6">
-            Enter a template with variables in {`{variable_name}`} format, and we'll generate input fields for each variable.
+            Enter a template with variables in {`{variable_name}`} format, and we&apos;ll generate input fields for each variable.
           </p>
 
           {/* Template Input */}
@@ -164,7 +166,7 @@ export default function TemplateExporter() {
               <li>2. Use {`{variable_name}`} format for variables (e.g., {`{name}`}, {`{email}`}, {`{company}`})</li>
               <li>3. Input fields will be automatically generated for each unique variable</li>
               <li>4. Fill in the values and see the generated text update in real-time</li>
-              <li>5. Click "Copy" to copy the generated text to clipboard</li>
+              <li>5. Click &quot;Copy&quot; to copy the generated text to clipboard</li>
             </ul>
           </div>
         </div>
